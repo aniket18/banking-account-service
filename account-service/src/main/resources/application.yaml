@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: accounts-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankingappdb_dev
+    username: postgres
+    password: keycloak
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db.changelog/db.changelog-accounts.yaml
+    contexts: development
+    default-schema: account_service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
+server:
+  port: 9001
+
+#========================
+# Logging Configuration
+#========================
+
+logging:
+  level:
+    root: INFO
+    com.banking.account_service: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+
+#========================
+# Swagger Configuration
+#=======================
+springfox:
+  documentation:
+    swagger-ui:
+      enabled: true
+    open-api:
+        enabled: true
+    swagger2:
+      enabled: true
+    api-docs:
+        enabled: true
+
+#========================
+#JACKSON Configuration
+#=======================
+  jackson:
+    serialization:
+        WRITE_DATES_AS_TIMESTAMPS: false
+    time-zone: Asia/Kolkata
+
+#========================
+#Actuator Configuration
+#=======================
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers,env,beans,httptrace
+  endpoint:
+    health:
+      show-details: always
+
+onboarding:
+  service:
+    url: http://localhost:9000

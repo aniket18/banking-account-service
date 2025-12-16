@@ -1,0 +1,100 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-schema
+      author: aniket
+      context: development
+      changes:
+        - sql:
+            sql: CREATE SCHEMA IF NOT EXISTS account_service;
+
+  # 101 - Account Table
+  - changeSet:
+      id: 002-create-accounts-table
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 002_create_accounts.sql
+            relativeToChangelogFile: true
+
+  # 102 - Account Audit Table
+  - changeSet:
+      id: 003-create-account-audit-table
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 003_create_account_audit.sql
+            relativeToChangelogFile: true
+
+  # 103 - Account Closure Request Table
+  - changeSet:
+      id: 004-create-account-closure-requests-table
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 004_create_account_closure_requests.sql
+            relativeToChangelogFile: true
+
+  # 103 - Account Type Config
+  - changeSet:
+      id: 005-create-account-type-config-table
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 005_create_account_type_config.sql
+            relativeToChangelogFile: true
+
+  # 103 - Branches
+  - changeSet:
+      id: 006-create-branches-table
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 006_create_branches.sql
+            relativeToChangelogFile: true
+
+  # 103 - Create Triggers
+  - changeSet:
+      id: 007-create-triggers
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 007_create_triggers.sql
+            relativeToChangelogFile: true
+            splitStatements: false      # ← Added this - Tells Liquibase to treat the entire file as ONE statement
+            stripComments: false        # ← Added this - Tells Liquibase to keep comments in the SQL file
+
+  # 103 - Insert Account Type Config Data
+  - changeSet:
+      id: 008-insert-account-type-config-data
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 008_insert_account_type_config.sql
+            relativeToChangelogFile: true
+
+  #  104 - Insert branches data
+  - changeSet:
+      id: 009-insert-branches-data
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 009_insert_branches.sql
+            relativeToChangelogFile: true
+
+  # 105 - Create views
+  - changeSet:
+      id: 010-create-views
+      author: aniket
+      context: development
+      changes:
+        - sqlFile:
+            path: 010_create_views.sql
+            relativeToChangelogFile: true
