@@ -79,6 +79,9 @@ management:
     health:
       show-details: always
 
+#========================
+# Feign Client Configuration
+#=======================
 onboarding:
   service:
     url: http://localhost:9000
